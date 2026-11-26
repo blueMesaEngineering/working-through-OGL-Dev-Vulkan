@@ -1,5 +1,3 @@
-#version 460
-
 /*
 
         Copyright 2024 Etay Meiri
@@ -19,7 +17,7 @@
 */
 
 
-
+#version 460
 
 struct VertexData
 {
@@ -37,3 +35,4 @@ void main()
 
 	gl_Position = vec4(pos, 1.0);
 }
+
