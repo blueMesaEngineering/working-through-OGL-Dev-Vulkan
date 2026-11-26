@@ -1,3 +1,5 @@
+#version 460
+
 /*
 
         Copyright 2024 Etay Meiri
@@ -17,8 +19,8 @@
 */
 
 
-#version 460
 
+/*
 struct VertexData
 {
 	float x, y, z;
@@ -34,5 +36,15 @@ void main()
 	vec3 pos = vec3(vtx.x, vtx.y, vtx.z);
 
 	gl_Position = vec4(pos, 1.0);
+}
+*/
+
+#version 460
+
+vec2 pos[3] = vec2[3]( vec2(-0.7, 0.7), vec2(0.7, 0.7), vec2(0.0, -0.7) ); 
+
+void main() 
+{
+	gl_Position = vec4( pos[gl_VertexIndex], 0.0, 1.0 );
 }
 
