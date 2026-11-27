@@ -22,6 +22,8 @@
 #include "ogldev_vulkan_util.h"
 #include "ogldev_vulkan_graphics_pipeline.h"
 
+#include <iostream>
+
 namespace OgldevVK {
 
 GraphicsPipeline::GraphicsPipeline(VkDevice Device, GLFWwindow* pWindow, VkRenderPass RenderPass,
@@ -277,8 +279,11 @@ void GraphicsPipeline::CreateDescriptorSetLayout(std::vector<BufferAndMemory>& U
 }
 
 
+// Edits for debug - NDG 2026.11.27
 void GraphicsPipeline::AllocateDescriptorSets(int NumImages)
 {
+	std::cout << endl << "Entering GraphicsPipeline::AllocateDescriptorSets()" << endl;
+
 	std::vector<VkDescriptorSetLayout> Layouts(NumImages, m_descriptorSetLayout);
 
 	VkDescriptorSetAllocateInfo AllocInfo = {
@@ -289,10 +294,15 @@ void GraphicsPipeline::AllocateDescriptorSets(int NumImages)
 		.pSetLayouts = Layouts.data()
 	};
 
+	std::cout << endl;
+	std::cout << "Layouts.data(): " << Layouts.data();
+
 	m_descriptorSets.resize(NumImages);
 
 	VkResult res = vkAllocateDescriptorSets(m_device, &AllocInfo, m_descriptorSets.data());
 	CHECK_VK_RESULT(res, "vkAllocateDescriptorSets");
+
+	std::cout << endl << "Leaving GraphicsPipeline::AllocateDescriptorSets()" << endl;
 }
 
 

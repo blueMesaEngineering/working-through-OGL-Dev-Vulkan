@@ -169,10 +169,10 @@ private:
 		};
 		
 		m_mesh.m_vertexBufferSize					= sizeof(Vertices[0]) * Vertices.size();
-		m_mesh.m_vb							= m_vkCore.CreateVertexBuffer(
-													  Vertices.data()
-													, m_mesh.m_vertexBufferSize
-												);
+		m_mesh.m_vb									= m_vkCore.CreateVertexBuffer(
+																					  Vertices.data()
+																					, m_mesh.m_vertexBufferSize
+																				);
 	}
 	
 	void CreateShaders()
@@ -196,7 +196,7 @@ private:
 		int UniformDataSize									= 0;
 		
 		m_pPipeline											= new OgldevVK::GraphicsPipeline(
-			m_device
+			  m_device
 			, m_pWindow
 			, m_renderPass
 			, m_vs
@@ -293,7 +293,7 @@ private:
 	VkShaderModule						m_vs;
 	VkShaderModule						m_fs;
 	OgldevVK::GraphicsPipeline*			m_pPipeline			= NULL;
-	OgldevVK::SimpleMesh					m_mesh;
+	OgldevVK::SimpleMesh				m_mesh;
 };
 
 
