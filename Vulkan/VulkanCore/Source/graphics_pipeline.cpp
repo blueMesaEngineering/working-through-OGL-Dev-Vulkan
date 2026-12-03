@@ -295,7 +295,13 @@ void GraphicsPipeline::AllocateDescriptorSets(int NumImages)
 	};
 
 	std::cout << endl;
-	std::cout << "Layouts.data(): " << Layouts.data();
+	std::cout << "********************";
+	std::cout << endl;
+	std::cout << "NumImages: " << NumImages << endl;
+	std::cout << "m_descriptorSetLayout: " << m_descriptorSetLayout << endl;
+	std::cout << "Layouts.data(): " << AllocInfo.pSetLayouts << endl;
+	std::cout << "********************";
+	std::cout << endl;
 
 	m_descriptorSets.resize(NumImages);
 
