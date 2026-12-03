@@ -220,7 +220,8 @@ void GraphicsPipeline::CreateDescriptorPool(int NumImages)
 		.sType = VK_STRUCTURE_TYPE_DESCRIPTOR_POOL_CREATE_INFO,
 		.flags = 0,
 		.maxSets = (u32)NumImages,
-		.poolSizeCount = 0,
+		// .poolSizeCount = 0,
+		.poolSizeCount = (u32)NumImages,		// NDG 2026.12.3
 		.pPoolSizes = NULL
 	};
 
