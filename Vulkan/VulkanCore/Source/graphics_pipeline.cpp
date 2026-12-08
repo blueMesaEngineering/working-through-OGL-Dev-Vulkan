@@ -221,7 +221,7 @@ void GraphicsPipeline::CreateDescriptorPool(int NumImages)
 		.flags = 0,
 		.maxSets = (u32)NumImages,
 		.poolSizeCount = 0,
-		.pPoolSizes = VK_NULL_HANDLE
+		// .pPoolSizes = VK_NULL_HANDLE
 	};
 
 	VkResult res = vkCreateDescriptorPool(m_device, &PoolInfo, NULL, &m_descriptorPool);
