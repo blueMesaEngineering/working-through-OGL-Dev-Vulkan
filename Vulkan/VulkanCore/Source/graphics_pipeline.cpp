@@ -221,7 +221,7 @@ void GraphicsPipeline::CreateDescriptorPool(int NumImages)
 		.flags = 0,
 		.maxSets = (u32)NumImages,
 		.poolSizeCount = 0,
-		// .pPoolSizes = VK_NULL_HANDLE
+		.pPoolSizes = VK_NULL_HANDLE
 	};
 
 	VkResult res = vkCreateDescriptorPool(m_device, &PoolInfo, NULL, &m_descriptorPool);
@@ -237,7 +237,8 @@ void GraphicsPipeline::CreateDescriptorSetLayout(std::vector<BufferAndMemory>& U
 
 	VkDescriptorSetLayoutBinding VertexShaderLayoutBinding_VB = {
 		.binding = 0,
-		.descriptorType = VK_DESCRIPTOR_TYPE_STORAGE_BUFFER,
+		// .descriptorType = VK_DESCRIPTOR_TYPE_STORAGE_BUFFER,
+		.descriptorType = VK_DESCRIPTOR_TYPE_STORAGE_IMAGE,
 		.descriptorCount = 1,
 		.stageFlags = VK_SHADER_STAGE_VERTEX_BIT,
 	};
@@ -341,7 +342,8 @@ void GraphicsPipeline::UpdateDescriptorSets(const SimpleMesh* pMesh, int NumImag
 				.dstBinding = 0,
 				.dstArrayElement = 0,
 				.descriptorCount = 1,
-				.descriptorType = VK_DESCRIPTOR_TYPE_STORAGE_BUFFER,
+				// .descriptorType = VK_DESCRIPTOR_TYPE_STORAGE_BUFFER,
+				.descriptorType = VK_DESCRIPTOR_TYPE_STORAGE_IMAGE,
 				.pBufferInfo = &BufferInfo_VB
 			}
 		);

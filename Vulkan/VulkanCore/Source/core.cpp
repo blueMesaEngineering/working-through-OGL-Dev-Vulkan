@@ -1393,7 +1393,8 @@ VkDescriptorPool VulkanCore::CreateDescPool(u32 TextureCount,
 
 	if (StorageBufferCount > 0) {
 		VkDescriptorPoolSize SsboSize = {
-			.type = VK_DESCRIPTOR_TYPE_STORAGE_BUFFER,
+			// .type = VK_DESCRIPTOR_TYPE_STORAGE_BUFFER,
+			.type = VK_DESCRIPTOR_TYPE_STORAGE_IMAGE,
 			.descriptorCount = StorageBufferCount
 		};
 
