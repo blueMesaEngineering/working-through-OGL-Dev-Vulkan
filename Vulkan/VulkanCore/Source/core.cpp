@@ -15,6 +15,8 @@
 	along with this program.  If not, see <http://www.gnu.org/licenses/>.
 */
 
+#include <iostream>
+
 #include <vector>
 #include <assert.h>
 
@@ -1374,6 +1376,7 @@ VkDescriptorPool VulkanCore::CreateDescPool(u32 TextureCount,
 	std::vector<VkDescriptorPoolSize> PoolSizes;
 
 	if (TextureCount > 0) {
+		std::cout << endl << "TextureCount: " << TextureCount << endl;
 		VkDescriptorPoolSize TexSize = {
 			.type = VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER,
 			.descriptorCount = TextureCount
@@ -1383,6 +1386,7 @@ VkDescriptorPool VulkanCore::CreateDescPool(u32 TextureCount,
 	}
 
 	if (UniformBufferCount > 0) {
+		std::cout << endl << "UniformBufferCount: " << UniformBufferCount << endl;
 		VkDescriptorPoolSize UboSize = {
 			.type = VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER,
 			.descriptorCount = UniformBufferCount
@@ -1392,6 +1396,7 @@ VkDescriptorPool VulkanCore::CreateDescPool(u32 TextureCount,
 	}
 
 	if (StorageBufferCount > 0) {
+		std::cout << endl << "StorageBufferCount: " << StorageBufferCount << endl;
 		VkDescriptorPoolSize SsboSize = {
 			.type = VK_DESCRIPTOR_TYPE_STORAGE_BUFFER,
 			// .type = VK_DESCRIPTOR_TYPE_STORAGE_IMAGE,
@@ -1402,6 +1407,7 @@ VkDescriptorPool VulkanCore::CreateDescPool(u32 TextureCount,
 	}
 
     if (StorageImageCount > 0) {
+		std::cout << endl << "StorageImageCount: " << StorageImageCount << endl;
         VkDescriptorPoolSize StorageImageSize = {
             .type = VK_DESCRIPTOR_TYPE_STORAGE_IMAGE,
             .descriptorCount = StorageImageCount
