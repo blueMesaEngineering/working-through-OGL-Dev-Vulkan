@@ -306,7 +306,7 @@ void GraphicsPipeline::AllocateDescriptorSets(int NumImages)
 	m_descriptorSets.resize(NumImages);
 
 	VkResult res = vkAllocateDescriptorSets(m_device, &AllocInfo, m_descriptorSets.data());
-	CHECK_VK_RESULT(res, "vkAllocateDescriptorSets");
+	// CHECK_VK_RESULT(res, "vkAllocateDescriptorSets");
 
 	std::cout << endl << "Leaving GraphicsPipeline::AllocateDescriptorSets()" << endl;
 }

@@ -1434,6 +1434,8 @@ VkDescriptorPool VulkanCore::CreateDescPool(u32 TextureCount,
 	VkResult res = vkCreateDescriptorPool(m_device, &PoolCreateInfo, NULL, &DescPool);
 	CHECK_VK_RESULT(res, "vkCreateDescriptorSetLayout");
 
+	cout << endl << "Exiting VulkanCore::CreateDescPool" << endl;
+
 	return DescPool;
 }
 
