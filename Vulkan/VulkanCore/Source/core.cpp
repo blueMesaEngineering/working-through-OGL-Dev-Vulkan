@@ -1372,6 +1372,8 @@ VkDescriptorPool VulkanCore::CreateDescPool(u32 TextureCount,
 											u32 StorageImageCount,
 											u32 MaxSets)
 {
+	std::cout << endl << "Entering VulkanCore::CreateDescPool" << endl;
+
 	// Pool sizes: each entry specifies how many descriptors of that type the pool can allocate.
 	std::vector<VkDescriptorPoolSize> PoolSizes;
 
