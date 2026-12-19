@@ -216,6 +216,7 @@ void GraphicsPipeline::CreateDescriptorSets(const SimpleMesh* pMesh, int NumImag
 
 void GraphicsPipeline::CreateDescriptorPool(int NumImages)
 {
+	printf("Entering GraphicsPipeline::CreateDescriptorPool()\n");
 	VkDescriptorPoolCreateInfo PoolInfo = {
 		.sType = VK_STRUCTURE_TYPE_DESCRIPTOR_POOL_CREATE_INFO,
 		.flags = 0,
@@ -227,6 +228,8 @@ void GraphicsPipeline::CreateDescriptorPool(int NumImages)
 	VkResult res = vkCreateDescriptorPool(m_device, &PoolInfo, NULL, &m_descriptorPool);
 	CHECK_VK_RESULT(res, "vkCreateDescriptorPool");
 	printf("Descriptor pool created\n");
+
+	printf("Exiting  GraphicsPipeline::CreateDescriptorPool()\n");
 }
 
 
@@ -306,7 +309,7 @@ void GraphicsPipeline::AllocateDescriptorSets(int NumImages)
 	m_descriptorSets.resize(NumImages);
 
 	VkResult res = vkAllocateDescriptorSets(m_device, &AllocInfo, m_descriptorSets.data());
-	// CHECK_VK_RESULT(res, "vkAllocateDescriptorSets");
+	CHECK_VK_RESULT(res, "vkAllocateDescriptorSets");
 
 	std::cout << endl << "Leaving GraphicsPipeline::AllocateDescriptorSets()" << endl;
 }
