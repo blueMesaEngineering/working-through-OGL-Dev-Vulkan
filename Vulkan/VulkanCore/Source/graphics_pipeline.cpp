@@ -26,18 +26,28 @@
 
 namespace OgldevVK {
 
-GraphicsPipeline::GraphicsPipeline(VkDevice Device, GLFWwindow* pWindow, VkRenderPass RenderPass,
-								   VkShaderModule vs, VkShaderModule fs,
-								   const SimpleMesh* pMesh,
-								   int NumImages,
-								   std::vector<BufferAndMemory>& UniformBuffers,
-								   int UniformDataSize,
-								   bool DepthEnabled)
+GraphicsPipeline::GraphicsPipeline(
+	  VkDevice Device
+	, GLFWwindow* pWindow
+	, VkRenderPass RenderPass
+	, VkShaderModule vs
+	, VkShaderModule fs
+	, const SimpleMesh* pMesh
+	, int NumImages
+	, std::vector<BufferAndMemory>& UniformBuffers
+	, int UniformDataSize
+	, bool DepthEnabled
+)
 {
 	m_device = Device;
 
 	if (pMesh) {
-		CreateDescriptorSets(pMesh, NumImages, UniformBuffers, UniformDataSize);
+		CreateDescriptorSets(
+			  pMesh
+			, NumImages
+			, UniformBuffers
+			, UniformDataSize
+		);
 	}
 
 	VkPipelineShaderStageCreateInfo ShaderStageCreateInfo[2] = {
@@ -66,7 +76,11 @@ GraphicsPipeline::GraphicsPipeline(VkDevice Device, GLFWwindow* pWindow, VkRende
 	};
 
 	int WindowWidth, WindowHeight;
-	glfwGetWindowSize(pWindow, &WindowWidth, &WindowHeight);
+	glfwGetWindowSize(
+		  pWindow
+		, &WindowWidth
+		, &WindowHeight
+	);
 
 	VkViewport VP = {
 		.x = 0.0f,
@@ -149,7 +163,13 @@ GraphicsPipeline::GraphicsPipeline(VkDevice Device, GLFWwindow* pWindow, VkRende
 		LayoutInfo.pSetLayouts = NULL;
 	}
 
-	VkResult res = vkCreatePipelineLayout(m_device, &LayoutInfo, NULL, &m_pipelineLayout);
+	VkResult res = vkCreatePipelineLayout(
+		  m_device
+		, &LayoutInfo
+		, NULL
+		, &m_pipelineLayout
+	);
+
 	CHECK_VK_RESULT(res, "vkCreatePipelineLayout\n");
 
 	VkGraphicsPipelineCreateInfo PipelineInfo = {
@@ -170,7 +190,14 @@ GraphicsPipeline::GraphicsPipeline(VkDevice Device, GLFWwindow* pWindow, VkRende
 		.basePipelineIndex = -1
 	};
 
-	res = vkCreateGraphicsPipelines(m_device, VK_NULL_HANDLE, 1, &PipelineInfo, NULL, &m_pipeline);
+	res = vkCreateGraphicsPipelines(
+		  m_device
+		, VK_NULL_HANDLE
+		, 1
+		, &PipelineInfo
+		, NULL
+		, &m_pipeline
+	);
 	CHECK_VK_RESULT(res, "vkCreateGraphicsPipelines\n");
 
 	printf("Graphics pipeline created\n");
@@ -178,39 +205,74 @@ GraphicsPipeline::GraphicsPipeline(VkDevice Device, GLFWwindow* pWindow, VkRende
 
 GraphicsPipeline::~GraphicsPipeline()
 {
-	vkDestroyDescriptorSetLayout(m_device, m_descriptorSetLayout, NULL);
-	vkDestroyPipelineLayout(m_device, m_pipelineLayout, NULL);
-	vkDestroyDescriptorPool(m_device, m_descriptorPool, NULL);
-	vkDestroyPipeline(m_device, m_pipeline, NULL);
+	vkDestroyDescriptorSetLayout(
+			  m_device
+			, m_descriptorSetLayout
+			, NULL
+	);
+	vkDestroyPipelineLayout(
+			  m_device
+			, m_pipelineLayout
+			, NULL
+	);
+	vkDestroyDescriptorPool(
+			  m_device
+			, m_descriptorPool
+			, NULL
+	);
+	vkDestroyPipeline(
+			  m_device
+			, m_pipeline
+			, NULL
+	);
 }
 
 
-void GraphicsPipeline::Bind(VkCommandBuffer CmdBuf, int ImageIndex)
+void GraphicsPipeline::Bind(
+	  VkCommandBuffer CmdBuf
+	, int ImageIndex
+)
 {
 	vkCmdBindPipeline(CmdBuf, VK_PIPELINE_BIND_POINT_GRAPHICS, m_pipeline);
 
 	if (m_descriptorSets.size() > 0) {
-		vkCmdBindDescriptorSets(CmdBuf, VK_PIPELINE_BIND_POINT_GRAPHICS, m_pipelineLayout, 
-								0,  // firstSet
-								1,  // descriptorSetCount
-								&m_descriptorSets[ImageIndex], 
-								0,	// dynamicOffsetCount
-								NULL);	// pDynamicOffsets
+		vkCmdBindDescriptorSets(
+			CmdBuf
+			, VK_PIPELINE_BIND_POINT_GRAPHICS
+			, m_pipelineLayout
+			, 0     // firstSet
+			, 1     // descriptorSetCount
+			, &m_descriptorSets[ImageIndex]
+			, 0     // dynamicOffsetCount
+			, NULL	// pDynamicOffsets
+		);
 	}	
 }
 
 
-void GraphicsPipeline::CreateDescriptorSets(const SimpleMesh* pMesh, int NumImages,
-											std::vector<BufferAndMemory>& UniformBuffers, 
-											int UniformDataSize)
+void GraphicsPipeline::CreateDescriptorSets(
+	  const SimpleMesh* pMesh
+	, int NumImages
+	, std::vector<BufferAndMemory>& UniformBuffers
+	, int UniformDataSize
+)
 {
 	CreateDescriptorPool(NumImages);
 
-	CreateDescriptorSetLayout(UniformBuffers, UniformDataSize, pMesh->m_pTex);
+	CreateDescriptorSetLayout(
+		  UniformBuffers
+		, UniformDataSize
+		, pMesh->m_pTex
+	);
 
 	AllocateDescriptorSets(NumImages);
 
-	UpdateDescriptorSets(pMesh, NumImages, UniformBuffers, UniformDataSize);
+	UpdateDescriptorSets(
+		  pMesh
+		, NumImages
+		, UniformBuffers
+		, UniformDataSize
+	);
 }
 
 
@@ -225,7 +287,12 @@ void GraphicsPipeline::CreateDescriptorPool(int NumImages)
 		.pPoolSizes = NULL
 	};
 
-	VkResult res = vkCreateDescriptorPool(m_device, &PoolInfo, NULL, &m_descriptorPool);
+	VkResult res = vkCreateDescriptorPool(
+		  m_device
+		, &PoolInfo
+		, NULL
+		, &m_descriptorPool
+	);
 	CHECK_VK_RESULT(res, "vkCreateDescriptorPool");
 	printf("Descriptor pool created\n");
 
@@ -233,8 +300,11 @@ void GraphicsPipeline::CreateDescriptorPool(int NumImages)
 }
 
 
-void GraphicsPipeline::CreateDescriptorSetLayout(std::vector<BufferAndMemory>& UniformBuffers, 
-												 int UniformDataSize, VulkanTexture* pTex)
+void GraphicsPipeline::CreateDescriptorSetLayout(
+	    std::vector<BufferAndMemory>& UniformBuffers
+	  , int UniformDataSize
+	  , VulkanTexture* pTex
+)
 {
 	std::vector<VkDescriptorSetLayoutBinding> LayoutBindings;
 
@@ -277,7 +347,12 @@ void GraphicsPipeline::CreateDescriptorSetLayout(std::vector<BufferAndMemory>& U
 		.pBindings = LayoutBindings.data()
 	};
 
-	VkResult res = vkCreateDescriptorSetLayout(m_device, &LayoutInfo, NULL, &m_descriptorSetLayout);
+	VkResult res = vkCreateDescriptorSetLayout(
+		  m_device
+		, &LayoutInfo
+		, NULL
+		, &m_descriptorSetLayout
+	);
 	CHECK_VK_RESULT(res, "vkCreateDescriptorSetLayout");
 }
 
@@ -315,9 +390,12 @@ void GraphicsPipeline::AllocateDescriptorSets(int NumImages)
 }
 
 
-void GraphicsPipeline::UpdateDescriptorSets(const SimpleMesh* pMesh, int NumImages,
-											std::vector<BufferAndMemory>& UniformBuffers, 
-											int UniformDataSize)
+void GraphicsPipeline::UpdateDescriptorSets(
+	  const SimpleMesh* pMesh
+	, int NumImages
+	, std::vector<BufferAndMemory>& UniformBuffers
+	, int UniformDataSize
+)
 {
 	VkDescriptorBufferInfo BufferInfo_VB = {
 		.buffer = pMesh->m_vb.m_buffer,
@@ -384,9 +462,13 @@ void GraphicsPipeline::UpdateDescriptorSets(const SimpleMesh* pMesh, int NumImag
 		}
 	}
 
-	vkUpdateDescriptorSets(m_device, 
-						   (u32)WriteDescriptorSet.size(), WriteDescriptorSet.data(), 
-						   0, NULL);
+	vkUpdateDescriptorSets(
+		  m_device
+		, (u32)WriteDescriptorSet.size()
+		, WriteDescriptorSet.data()
+		, 0
+		, NULL
+	);
 }
 
 }
