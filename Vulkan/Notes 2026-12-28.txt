@@ -1,0 +1,33 @@
+I had to stop and write this...
+
+I hadn't watched any of Brandon Galea's tutorials about Vulkan on Youtube, except for the one about math for computer graphics, and that was several years ago (if he is the same guy I am thinking about...).
+
+In the first 1 minute and 22 seconds, he explained descriptor sets so that I could understand it, and he explained how it differs from OpenGL.
+
+I love OpenGL, even though I haven't done any of it - I love that it exists and its history.
+
+I love the tutorials from OGLDev because I learned so much from his style and his videos.
+
+However, it BLOWS MY FREAKING MIND here, in the section on descriptor sets, where I have had problems for over a month in the OGLDev vulkan tutorial series, that the implementation of how the graphics pipeline is updated in Vulkan, by means of descriptor sets, DIVERGES from how it works in OpenGL, for performance reasons.
+
+Galea says that in OpenGL, "each uniform needs to be updated individually," whereas descriptors are bound into SETS "for performance reasons."
+
+And I have been stuck on this ONE ERROR for OVER A MONTH with Tutorial 16 in the OGLDev Vulkan tutorial series.
+
+I tried to find his 3D Underground forums, but maybe that was on Patreon or some such.
+
+So I have no one to ask.
+
+So I have tried everything I can within the constraints of the resources available to me at present.
+
+So I believe I will now take a break from the OGLDev tutorial series, and maybe return to it sometime.
+
+I considered working through his entire OpenGL series, but that kind of defeats the purpose for my own learning path because I decided after Chilitomatonoodle's tutorials on Direct3D with DX11, that I wanted to learn Vulkan, which is specifically for modern graphics cards.
+
+I have only a certain amount of hours to spend, so I want to put those hours into Vulkan.
+
+Right now for me, anything else is not productive.
+
+I hope sometime I can return to OpenGL!
+
+We'll see....
