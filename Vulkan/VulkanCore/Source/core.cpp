@@ -1372,7 +1372,7 @@ VkDescriptorPool VulkanCore::CreateDescPool(u32 TextureCount,
 											u32 StorageImageCount,
 											u32 MaxSets)
 {
-	std::cout << endl << "Entering VulkanCore::CreateDescPool" << endl;
+	printf("Entering VulkanCore::CreateDescPool");
 
 	// Pool sizes: each entry specifies how many descriptors of that type the pool can allocate.
 	std::vector<VkDescriptorPoolSize> PoolSizes;
@@ -1432,7 +1432,15 @@ VkDescriptorPool VulkanCore::CreateDescPool(u32 TextureCount,
 	VkDescriptorPool DescPool;
 
 	VkResult res = vkCreateDescriptorPool(m_device, &PoolCreateInfo, NULL, &DescPool);
-	CHECK_VK_RESULT(res, "vkCreateDescriptorSetLayout");
+	CHECK_VK_RESULT(res, "vkCreateDescriptorSetLayout");								// NDG 2026.12.27 -- Why is res, which calls vkCreateDescriptorPool,
+																						//						being checked against vkCreateDescriptorSetLayout?
+																						//						This makes no sense because he doesn't check against a
+																						//						different function in many other places, like in 
+																						//						void GraphicsPipeline::CreateDescriptorPool.
+																						//						In VkDescriptorSetLayout VulkanCore::CreateDescSetLayout
+																						//						just above, he uses vkCreateDescriptorSetLayout
+																						//						as a check for a result of that function. So weird. 
+																						// 						Don't understand.
 
 	cout << endl << "Exiting VulkanCore::CreateDescPool" << endl;
 
